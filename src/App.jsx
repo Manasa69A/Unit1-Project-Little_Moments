@@ -1,8 +1,6 @@
-import { useState } from "react";
-import BabyProfileForm from "./components/BabyProfileForm";
-import BabyProfile from "./components/BabyProfile";
+import { useState } from 'react'
+import BabyProfile from './pages/BabyProfile'
 import "./App.css";
-
 function App() {
   const [babyProfile, setBabyProfile] = useState(null);
 
@@ -10,7 +8,7 @@ function App() {
     setBabyProfile(newProfile);
   }
 
-  return (
+ return (
     <div className="app">
       <header>
         <h1>Little Moments</h1>
@@ -29,3 +27,4 @@ function App() {
 }
 
 export default App
+
