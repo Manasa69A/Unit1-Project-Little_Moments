@@ -1,4 +1,5 @@
 import { useState } from "react"
+import Header from "../components/Header/Header"
 
 
 function BabyProfile({ onProfileSave } ) {
@@ -35,7 +36,7 @@ function BabyProfile({ onProfileSave } ) {
 
   return (
     <section className="profile-page">
-
+        
       <div className="profile-card">
 
         <h2>Create Baby Profile ♡</h2>
