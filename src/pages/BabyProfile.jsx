@@ -1,8 +1,8 @@
 import { useState } from "react"
 
 
-function BabyProfile() {
-
+function BabyProfile({ onProfileSave } ) {
+    
   const [babyName, setBabyName] = useState('')
   const [dateOfBirth, setDateOfBirth] = useState('')
   const [photo, setPhoto] = useState(null)
@@ -19,6 +19,13 @@ function BabyProfile() {
 
   function handleSubmit(event) {
   event.preventDefault()
+     const babyProfile = {
+      babyName,
+      dateOfBirth,
+      photo,
+      photoPreview
+    }
+    onProfileSave(babyProfile)
 
     }
 
