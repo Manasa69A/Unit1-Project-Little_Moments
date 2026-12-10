@@ -1,16 +1,16 @@
+import { useNavigate } from "react-router"
 
 function Gallery({ babyProfile }) {
-
+  const navigate = useNavigate()
 
   return (
     <section className="gallery-page">
 
-      {/* Baby welcome section */}
       {babyProfile ? (
+        <div className="welcome-card">
 
           <div className="welcome-profile">
 
-            {/* Displays baby's uploaded photo */}
             {babyProfile.photoPreview ? (
               <img
                 src={babyProfile.photoPreview}
@@ -37,8 +37,17 @@ function Gallery({ babyProfile }) {
               </p>
             </div>
 
+          </div>
+
+          <button
+            className="add-memory-button"
+            onClick={() => navigate('/add-memory')}
+          >
+            + Add Memory
+          </button>
+
         </div>
-      ) :(
+      ) : (
         <div className="empty-gallery">
           <h2>Welcome to Little Moments ♡</h2>
 
@@ -53,7 +62,11 @@ function Gallery({ babyProfile }) {
         </div>
       )}
 
+      <div className="memories-section">
+        <h2>Your Baby's Memories</h2>
 
+        <p>Your saved photos and special moments will appear here.</p>
+      </div>
 
     </section>
   )

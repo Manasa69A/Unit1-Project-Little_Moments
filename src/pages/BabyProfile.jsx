@@ -1,9 +1,10 @@
-import { useState } from "react"
-import "./BabyProfile.css"
-
+import { useState } from 'react'
+import { useNavigate } from 'react-router'
+import './BabyProfile.css'
 
 function BabyProfile({ onProfileSave } ) {
-    
+  const navigate = useNavigate()
+
   const [babyName, setBabyName] = useState('')
   const [dateOfBirth, setDateOfBirth] = useState('')
   const [photo, setPhoto] = useState(null)
@@ -20,23 +21,25 @@ function BabyProfile({ onProfileSave } ) {
 
   function handleSubmit(event) {
   event.preventDefault()
-     const babyProfile = {
-      babyName,
-      dateOfBirth,
-      photo,
-      photoPreview
-    }
-    onProfileSave(babyProfile)
 
-    }
+  const babyProfile = {
+    babyName,
+    dateOfBirth,
+    photoPreview
+  }
+
+  onProfileSave(babyProfile)
+
+  navigate('/gallery')
+}
 
   function handleCancel() {
-    
+    navigate('/')
   }
 
   return (
     <section className="profile-page">
-        
+
       <div className="profile-card">
 
         <h2>Create Baby Profile ♡</h2>
@@ -56,6 +59,7 @@ function BabyProfile({ onProfileSave } ) {
               />
             ) : (
               <div className="photo-placeholder">
+                ♡
                 <p>Upload Baby Photo</p>
               </div>
             )}
