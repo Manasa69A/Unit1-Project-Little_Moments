@@ -1,79 +1,23 @@
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background-color: #fff8f5;
-  color: #444;
-}
-
-.app {
+#root {
   min-height: 100vh;
-  text-align: center;
 }
 
-header {
-  background-color: #e5c0e0fc;
-  padding: 2px;
-}
-
-header h1 {
-  margin: 0 0 10px;
-  color: #8b5362;
-}
-
-.form-container,
-.profile-container {
-  background-color: white;
-  max-width: 600px;
-  margin: 40px auto;
-  padding: 30px;
-  border-radius: 12px;
-  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
-}
-
-form {
+.app-layout {
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
-  text-align: left;
-  gap: 12px;
 }
 
-input {
-  padding: 12px;
-  border: 1px solid #ddd;
-  border-radius: 6px;
-  font-size: 15px;
+.app-body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
 }
 
-button {
-  padding: 12px;
-  margin-top: 10px;
-  background-color: #bd8190;
-  color: white;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-  font-size: 16px;
+.app-content {
+  flex: 1;
+  padding: 30px;
+  background-color: #fffafb;
+  min-width: 0;
 }
 
-button:hover {
-  background-color: #9e6373;
-}
-
-.profile-picture {
-  width: 150px;
-  height: 150px;
-  object-fit: cover;
-  border-radius: 50%;
-}
-
-@media (max-width: 600px) {
-  .form-container,
-  .profile-container {
-    margin: 20px;
-    padding: 20px;
-  }
-}

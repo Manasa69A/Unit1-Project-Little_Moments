@@ -1,4 +1,5 @@
 import { useNavigate } from "react-router"
+import './Gallery.css'
 
 function Gallery({ babyProfile }) {
   const navigate = useNavigate()

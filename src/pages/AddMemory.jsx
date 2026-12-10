@@ -1,5 +1,5 @@
 function AddMemory() {
-  return <h2>Add a Memory</h2>
+  return 
 }
 
 export default AddMemory

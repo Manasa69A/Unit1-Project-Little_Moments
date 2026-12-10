@@ -1,4 +1,5 @@
 import { useNavigate } from "react-router"
+import './Home.css'
 
 function Home() {
   const navigate = useNavigate()
