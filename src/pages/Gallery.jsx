@@ -1,4 +1,5 @@
 import { useNavigate } from "react-router"
+
 // Imports the component that displays all memory cards
 import MemoryList from "../components/MemoryList/MemoryList"
 
