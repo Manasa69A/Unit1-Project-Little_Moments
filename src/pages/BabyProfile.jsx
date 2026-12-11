@@ -18,7 +18,8 @@ function BabyProfile({ onProfileSave } ) {
       setPhotoPreview(URL.createObjectURL(selectedFile))
     }
   }
-
+  
+  // Runs when the user clicks the Save Profile button
   function handleSubmit(event) {
   event.preventDefault()
 
@@ -27,7 +28,8 @@ function BabyProfile({ onProfileSave } ) {
     dateOfBirth,
     photoPreview
   }
-
+  
+  // Sends the profile information to the parent App component
   onProfileSave(babyProfile)
 
   navigate('/gallery')

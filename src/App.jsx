@@ -1,8 +1,7 @@
 import { useState } from 'react'
-import { Routes, Route } from 'react-router'
+import { Route, Routes } from 'react-router'
 
 import Header from './components/Header/Header'
-import Sidebar from './components/Sidebar/Sidebar'
 import Sidebar from './components/Sidebar/Sidebar'
 import Footer from './components/Footer/Footer'
 
@@ -14,24 +13,78 @@ import About from './pages/About'
 import './App.css'
 
 function App() {
+
+  // Stores the baby's profile information
   const [babyProfile, setBabyProfile] = useState(null)
+
+  // Stores all memories added by the user
+  const [memories, setMemories] = useState([])
+
+  // Tracks whether the mobile navigation menu is open
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
+
   return (
     <div className="app-layout">
 
-      <Header />
+      {/* Passes a function to Header to open and close the mobile menu */}
+      <Header 
+        onMenuClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+      />
 
       <div className="app-body">
 
-        <Sidebar />
+        <Sidebar 
+          isOpen={isMobileMenuOpen}
+          onClose={() => setIsMobileMenuOpen(false)}
+        
+        />
 
         <main className="app-content">
+
           <Routes>
+
             <Route path="/" element={<Home />} />
-            <Route path="/profile" element={<BabyProfile  onProfileSave={setBabyProfile}/>} />
-            <Route path="/add-memory" element={<AddMemory />} />
-            <Route path="/gallery" element={<Gallery babyProfile={babyProfile} />} />
+
+            {/* Passes the profile-saving function to BabyProfile */}
+            <Route
+              path="/profile"
+              element={
+                <BabyProfile
+                  onProfileSave={setBabyProfile}
+                />
+              }
+            />
+
+            {/* Passes the new memory to the parent App component */}
+            <Route
+              path="/add-memory"
+              element={
+                <AddMemory
+                  onMemorySave={(memory) =>
+                    setMemories((previousMemories) => [
+                      ...previousMemories,
+                      memory
+                    ])
+                  }
+                />
+              }
+            />
+
+            {/* Passes profile and memories to Gallery */}
+            <Route
+              path="/gallery"
+              element={
+                <Gallery
+                  babyProfile={babyProfile}
+                  memories={memories}
+                />
+              }
+            />
+
             <Route path="/about" element={<About />} />
+
           </Routes>
+
         </main>
 
       </div>
@@ -39,4 +92,7 @@ function App() {
       <Footer />
 
     </div>
-  )}
+  )
+}
+
+export default App

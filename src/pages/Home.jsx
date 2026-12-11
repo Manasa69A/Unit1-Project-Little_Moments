@@ -3,7 +3,7 @@ import './Home.css'
 
 function Home() {
   const navigate = useNavigate()
-
+  
   function handleStart() {
     navigate('/profile')
   }
