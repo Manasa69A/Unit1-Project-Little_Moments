@@ -5,7 +5,7 @@ function Sidebar() {
   return (
     <aside className="sidebar">
       <nav>
-        <Link to="/" end>
+        <Link to="/" >
           <span>⌂</span> Home
         </Link>
 

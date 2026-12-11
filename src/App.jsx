@@ -1,8 +1,7 @@
 import { useState } from 'react'
-import { Routes, Route } from 'react-router'
+import { Route, Routes } from 'react-router'
 
 import Header from './components/Header/Header'
-import Sidebar from './components/Sidebar/Sidebar'
 import Sidebar from './components/Sidebar/Sidebar'
 import Footer from './components/Footer/Footer'
 
@@ -39,4 +38,6 @@ function App() {
       <Footer />
 
     </div>
-  )}
+  )
+}
+export default App
