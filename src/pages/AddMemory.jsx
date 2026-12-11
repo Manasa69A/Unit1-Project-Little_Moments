@@ -31,9 +31,10 @@ function AddMemory({ onMemorySave }) {
       photo,
       photoPreview
     }
-
+    // Sends the new memory to App.jsx
     onMemorySave(memory)
-
+    
+    // Returns the user to Gallery
     navigate('/gallery')
   }
 

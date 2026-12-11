@@ -13,7 +13,13 @@ import About from './pages/About'
 import './App.css'
 
 function App() {
+
+  // Stores the baby's profile information
   const [babyProfile, setBabyProfile] = useState(null)
+
+  // Stores all memories added by the user
+  const [memories, setMemories] = useState([])
+
   return (
     <div className="app-layout">
 
@@ -24,13 +30,51 @@ function App() {
         <Sidebar />
 
         <main className="app-content">
+
           <Routes>
+
             <Route path="/" element={<Home />} />
-            <Route path="/profile" element={<BabyProfile  onProfileSave={setBabyProfile}/>} />
-            <Route path="/add-memory" element={<AddMemory />} />
-            <Route path="/gallery" element={<Gallery babyProfile={babyProfile} />} />
+
+            {/* Passes the profile-saving function to BabyProfile */}
+            <Route
+              path="/profile"
+              element={
+                <BabyProfile
+                  onProfileSave={setBabyProfile}
+                />
+              }
+            />
+
+            {/* Passes the new memory to the parent App component */}
+            <Route
+              path="/add-memory"
+              element={
+                <AddMemory
+                  onMemorySave={(memory) =>
+                    setMemories((previousMemories) => [
+                      ...previousMemories,
+                      memory
+                    ])
+                  }
+                />
+              }
+            />
+
+            {/* Passes profile and memories to Gallery */}
+            <Route
+              path="/gallery"
+              element={
+                <Gallery
+                  babyProfile={babyProfile}
+                  memories={memories}
+                />
+              }
+            />
+
             <Route path="/about" element={<About />} />
+
           </Routes>
+
         </main>
 
       </div>
@@ -40,4 +84,5 @@ function App() {
     </div>
   )
 }
+
 export default App
