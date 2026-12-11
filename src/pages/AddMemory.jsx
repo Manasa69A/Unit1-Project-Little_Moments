@@ -2,7 +2,7 @@ import { useState } from "react"
 import { useNavigate } from "react-router"
 import './AddMemory.css'
 
-function AddMemory() {
+function AddMemory({ onMemorySave }) {
   const navigate = useNavigate()
 
   const [title, setTitle] = useState('')
@@ -32,7 +32,7 @@ function AddMemory() {
       photoPreview
     }
 
-    console.log(memory)
+    onMemorySave(memory)
 
     navigate('/gallery')
   }
