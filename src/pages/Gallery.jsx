@@ -1,8 +1,10 @@
 import { useNavigate } from "react-router"
+// Imports the component that displays all memory cards
 import MemoryList from "../components/MemoryList/MemoryList"
 
 import './Gallery.css'
 
+// Receives baby profile and memories from App.jsx
 function Gallery({ babyProfile, memories }) {
 
   const navigate = useNavigate()

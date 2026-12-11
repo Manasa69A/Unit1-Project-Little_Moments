@@ -2,6 +2,7 @@ import { useState } from "react"
 import { useNavigate } from "react-router"
 import './AddMemory.css'
 
+// Receives the save function from App.jsx
 function AddMemory({ onMemorySave }) {
   const navigate = useNavigate()
 
@@ -20,9 +21,11 @@ function AddMemory({ onMemorySave }) {
     }
   }
 
+  // Runs when the user submits the Add Memory form
   function handleSubmit(event) {
     event.preventDefault()
-
+    
+    // Creates an object containing the new memory
     const memory = {
       id: Date.now(),
       title,
@@ -33,7 +36,7 @@ function AddMemory({ onMemorySave }) {
     }
     // Sends the new memory to App.jsx
     onMemorySave(memory)
-    
+
     // Returns the user to Gallery
     navigate('/gallery')
   }
