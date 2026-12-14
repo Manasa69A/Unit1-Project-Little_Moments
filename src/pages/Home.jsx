@@ -13,7 +13,8 @@ function Home() {
     <section className="home-page">
 
       <div className="home-text">
-        <p className="home-subtitle">A beautiful journey begins here ♡</p>
+        
+        <p lassName="home-subtitle">A beautiful journey begins here ♡</p> 
 
         <h2>Welcome to Little Moments!</h2>
 
