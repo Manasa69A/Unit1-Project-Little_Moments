@@ -2,7 +2,7 @@ import { useNavigate } from "react-router"
 
 // Imports the component that displays all memory cards
 import MemoryList from "../components/MemoryList/MemoryList"
-
+import Button from "../components/Button/Button"
 import './Gallery.css'
 
 // Receives baby profile and memories from App.jsx
@@ -48,13 +48,13 @@ function Gallery({ babyProfile, memories }) {
 
           </div>
 
-          {/* Navigates to Add Memory page */}
-          <button
+          {/* Reusable button navigates to Add Memory page */}
+          <Button
             className="add-memory-button"
             onClick={() => navigate('/add-memory')}
           >
             + Add Memory
-          </button>
+          </Button>
 
         </div>
       ) : (
@@ -63,12 +63,13 @@ function Gallery({ babyProfile, memories }) {
 
           <p>Create a baby profile to get started.</p>
 
-          <button
+           {/* Reusable button navigates to Baby Profile page */}
+          <Button
             onClick={() => navigate('/profile')}
             className="add-memory-button"
           >
             Create Baby Profile
-          </button>
+          </Button>
         </div>
       )}
 

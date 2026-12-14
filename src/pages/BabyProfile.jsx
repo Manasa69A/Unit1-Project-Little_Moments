@@ -24,9 +24,15 @@ function BabyProfile({ onProfileSave } ) {
   // Runs when the user clicks the Save Profile button
   function handleSubmit(event) {
   event.preventDefault()
+  
+  // Prevent saving if the name is empty or invalid
+  if (!/^[a-zA-Z\s]+$/.test(babyName.trim())) {
+    setNameError('Please enter a valid name using letters only.')
+    return  //stops the function, so the profile will not be saved if the name is invalid.
+  }
 
   const babyProfile = {
-    babyName,
+    babyName: babyName.trim(),
     dateOfBirth,
     photoPreview
   }
@@ -88,7 +94,9 @@ function BabyProfile({ onProfileSave } ) {
                    setBabyName(value)
                    setNameError('')
                   } else {
-                   setNameError('Please enter letters only. Numbers and special characters are not allowed.')
+                    setNameError(
+                      'Please enter letters only. Numbers and special characters are not allowed.'
+                    )
                   } 
                 }
               }
