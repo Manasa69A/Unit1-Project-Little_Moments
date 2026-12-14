@@ -14,7 +14,7 @@ function Home() {
 
       <div className="home-text">
         
-        <p lassName="home-subtitle">A beautiful journey begins here ♡</p> 
+        <p className="home-subtitle">A beautiful journey begins here ♡</p> 
 
         <h2>Welcome to Little Moments!</h2>
 
