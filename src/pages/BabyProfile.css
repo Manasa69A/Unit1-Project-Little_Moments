@@ -118,3 +118,10 @@
 .cancel-button:hover {
   background-color: #e6d9df;
 }
+
+/* Name validation error message */
+.error-message {
+  color: #d62828;
+  font-size: 13px;
+  margin-top: 5px;
+}
