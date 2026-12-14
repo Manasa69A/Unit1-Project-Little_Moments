@@ -1,0 +1,11 @@
+/* Common styling shared by all reusable buttons */
+.reusable-button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* Keyboard accessibility: shows an outline when focused */
+.reusable-button:focus-visible {
+  outline: 3px solid #a65d78;
+  outline-offset: 3px;
+}

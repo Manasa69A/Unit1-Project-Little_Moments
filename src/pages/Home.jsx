@@ -1,4 +1,5 @@
 import { useNavigate } from "react-router"
+import Button from "../components/Button/Button"
 import './Home.css'
 
 function Home() {
@@ -12,7 +13,8 @@ function Home() {
     <section className="home-page">
 
       <div className="home-text">
-        <p className="home-subtitle">A beautiful journey begins here ♡</p>
+        
+        <p className="home-subtitle">A beautiful journey begins here ♡</p> 
 
         <h2>Welcome to Little Moments!</h2>
 
@@ -26,12 +28,12 @@ function Home() {
           memories throughout their first year.
         </p>
 
-        <button
+        <Button
           className="start-button"
           onClick={handleStart}
         >
           Start Your Journey
-        </button>
+        </Button>
       </div>
 
 

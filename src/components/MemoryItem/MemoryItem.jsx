@@ -1,7 +1,7 @@
 import './MemoryItem.css'
 
 // This component displays one individual memory
-function MemoryItem({ memory }) {
+function MemoryItem({ memory, onDelete }) {
   return (
     <article className="memory-item">
 
@@ -13,17 +13,19 @@ function MemoryItem({ memory }) {
       />
 
       <div className="memory-item-content">
-
-        {/* Displays the memory title */}
         <h3>{memory.title}</h3>
-
-        {/* Displays the memory description */}
         <p>{memory.description}</p>
-
-        {/* Displays the date of the memory */}
         <span className="memory-date">
           {memory.date}
         </span>
+        {/* Calls the onDelete function when the user clicks Delete */}
+        <button
+          type="button"
+          className="delete-button"
+          onClick={() => onDelete(memory.id)}
+        >
+          Delete
+        </button>
 
       </div>
 
