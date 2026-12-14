@@ -23,6 +23,13 @@ function App() {
   // Tracks whether the mobile navigation menu is open
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
 
+  // Deletes one memory using its unique ID
+  function handleMemoryDelete(memoryId) {
+    setMemories((previousMemories) =>
+      previousMemories.filter((memory) => memory.id !== memoryId)
+    )
+  }
+
   return (
     <div className="app-layout">
 
@@ -77,6 +84,7 @@ function App() {
                 <Gallery
                   babyProfile={babyProfile}
                   memories={memories}
+                  onMemoryDelete={handleMemoryDelete}
                 />
               }
             />

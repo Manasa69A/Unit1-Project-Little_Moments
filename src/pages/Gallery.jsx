@@ -6,7 +6,7 @@ import Button from "../components/Button/Button"
 import './Gallery.css'
 
 // Receives baby profile and memories from App.jsx
-function Gallery({ babyProfile, memories }) {
+function Gallery({ babyProfile, memories, onMemoryDelete }) {
 
   const navigate = useNavigate()
 
@@ -78,7 +78,10 @@ function Gallery({ babyProfile, memories }) {
 
         <h2>Your Baby's Memories</h2>
 
-        <MemoryList memories={memories} />
+        <MemoryList 
+          memories={memories}
+          onDelete={onMemoryDelete}
+        />
 
       </div>
 

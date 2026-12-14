@@ -41,4 +41,22 @@
 .memory-date {
   color: #a65d78;
   font-size: 13px;
+  display: block;
+  margin-bottom: 12px;
+}
+
+/* Delete button - matches Cancel button colors */
+.delete-button {
+  padding: 12px 22px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  background-color: #f1e9ec;
+  color: #66545c;
+  margin-top: 12px;
+}
+
+/* Hover effect */
+.delete-button:hover {
+  background-color: #e6d9df;
 }

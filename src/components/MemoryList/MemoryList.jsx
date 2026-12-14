@@ -1,8 +1,8 @@
 import MemoryItem from "../MemoryItem/MemoryItem"
 import './MemoryList.css'
 
-// This component receives an array of memories through props
-function MemoryList({ memories }) {
+// This component receives an array of memories through props 
+function MemoryList({ memories, onDelete }) {
 
   // Show a message if there are no memories
   if (memories.length === 0) {
@@ -21,6 +21,7 @@ function MemoryList({ memories }) {
         <MemoryItem
           key={memory.id}
           memory={memory}
+          onDelete={onDelete}
         />
       ))}
 
